@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm</title>
+</head>
+<body>
+    <h1><span id="hour"></span>:<span id="minute"></span>:<span id="second"></span></h1>
+    <input type="number" id="alarmHour" placeholder="Hour">
+    <input type="number" id="alarmMin" placeholder="Minute">
+    <button onclick="alarm.set()">SetAlarm</button>
+    <button onclick="alarm.stop()">Stop Alarm</button>
+
+
+    <script>
+        
+        class Alarm{
+            constructor(){
+                this.alarm_set = false;
+                this.alarm_playing = false;
+                this.sound = new Audio("corporate-bg.mp3");
+                this.update();
+                this.start();
+            }
+            update(){
+                this.time = new Date;
+
+                this.hr = this.time.getHours();
+                this.min = this.time.getMinutes();
+                this.sec = this.time.getSeconds();
+
+                hour.innerHTML = this.hr;
+                minute.innerHTML = this.min;
+                second.innerHTML = this.sec;
+            }
+            start(){
+                this.intervalid = setInterval(() => {
+                    this.update();
+                    this.check();
+                } , 1000);
+            }
+            set(){
+                this.alarm_hour = parseInt(document.getElementById('alarmHour').value);
+                this.alarm_min = parseInt(document.getElementById('alarmMin').value); 
+                this.alarm_set = true;
+                console.log("Alarm has been set");
+                // while(this.alarm_set){
+                //     this.check();
+                // }
+            }
+           check(){
+                // this.update();
+                console.log(`${this.alarm_hour}, ${this.hr}`)
+                if(this.alarm_set){
+                    if(this.alarm_hour == this.hr && this.alarm_min == this.min && this.sec == 0){
+                        console.log('playing');
+                        this.alarm_playing = true;
+                        this.sound.loop = true;
+                        this.sound.play();
+                    }
+                }
+            }
+            stop(){
+                if(this.alarm_playing && this.pass_test()){
+                    if(this.pass_test()){
+                       console.log('test passed');
+                        this.sound.pause();
+                        this.sound.currentTime = 0;
+                        this.alarm_playing = false;
+                        this.alarm_set = false; 
+                    } else{
+                        alert('Wrong answer.');
+                    }
+                    
+                }  else{
+                    alert('Please set an alarm first.');
+                }
+            }
+            pass_test(){
+                let n = this.random();
+                let m = this.random();
+                let ans = n + m;
+                let user_ans = parseInt(prompt(`what is: ${n} + ${m}`));
+                return user_ans == ans;
+            }
+            random(){
+                const minInclusive = 1;
+                const maxInclusive = 10;
+                const randomIntegerInRange = Math.floor(Math.random() * (maxInclusive - minInclusive + 1)) + minInclusive;
+                return randomIntegerInRange;
+            }
+        }
+        let alarm = new Alarm()
+    
+    </script>
+</body>
+</html>
